@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".github/workflows/build.yml" />
+    <File Path="Common.props" />
+    <File Path="Common.targets" />
+    <File Path="NuGet.config" />
+    <File Path="README.md" />
+    <File Path="Tools/Get-PublicTypes.ps1" />
+  </Folder>
+  <Project Path="protobuf-net.Core/protobuf-net.Core.csproj" />
+  <Project Path="protobuf-net/protobuf-net.csproj" />
+  <Project Path="ProtobufNet.SourceGenerators/ProtobufNet.SourceGenerators.csproj" />
+</Solution>

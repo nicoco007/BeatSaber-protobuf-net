@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <_ProtobufNetArchive>$(MSBuildThisFileDirectory)Download\protobuf-net-$(ProtobufNetRef).zip</_ProtobufNetArchive>
+    <_ProtobufNetExtractedMarker>$(ProtobufNetSourceDir).extracted</_ProtobufNetExtractedMarker>
+  </PropertyGroup>
+
+  <Target Name="DownloadProtobufNet" AfterTargets="BeforeBuild" DependsOnTargets="ResolveProjectReferences" Condition="'$(ProtobufNetProject)' != ''">
+    <DownloadFile Condition="!Exists('$(_ProtobufNetExtractedMarker)')"
+                  SourceUrl="https://github.com/protobuf-net/protobuf-net/archive/refs/tags/$(ProtobufNetRef).zip"
+                  DestinationFolder="$(MSBuildThisFileDirectory)Download" DestinationFileName="protobuf-net-$(ProtobufNetRef).zip" />
+
+    <Unzip Condition="!Exists('$(_ProtobufNetExtractedMarker)')" SourceFiles="$(_ProtobufNetArchive)" DestinationFolder="$(MSBuildThisFileDirectory)Download" />
+    <Touch Condition="!Exists('$(_ProtobufNetExtractedMarker)')" Files="$(_ProtobufNetExtractedMarker)" AlwaysCreate="true" />
+    <Delete Files="$(_ProtobufNetArchive)" />
+
+    <ItemGroup>
+      <Compile Include="$(ProtobufNetSourceDir)src\$(ProtobufNetProject)\**\*.cs" Exclude="$(ProtobufNetSourceDir)src\$(ProtobufNetProject)\obj\**;$(ProtobufNetSourceDir)src\$(ProtobufNetProject)\bin\**" />
+    </ItemGroup>
+  </Target>
+</Project>

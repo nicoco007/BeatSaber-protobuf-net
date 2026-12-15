@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)Common.props.user" Condition="Exists('$(MSBuildThisFileDirectory)Common.props.user')" />
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+
+    <Version>3.4.40</Version>
+    <Authors>Marc Gravell</Authors>
+    <RepositoryUrl>https://github.com/protobuf-net/protobuf-net</RepositoryUrl>
+    <ProjectHome>https://protobuf-net.dev</ProjectHome>
+
+    <ProtobufNetRef Condition="'$(ProtobufNetRef)' == ''">$(Version)</ProtobufNetRef>
+    <ProtobufNetSourceDir>$(MSBuildThisFileDirectory)Download\protobuf-net-$(ProtobufNetRef)\</ProtobufNetSourceDir>
+  </PropertyGroup>
+
+  <!-- what upstream's src/Directory.Build.props and project files set for net462 -->
+  <PropertyGroup>
+    <RootNamespace>ProtoBuf</RootNamespace>
+    <LangVersion>14</LangVersion>
+    <Features>strict</Features>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <Deterministic>true</Deterministic>
+    <DebugType>embedded</DebugType>
+    <NoWarn>$(NoWarn);NU5105;CS1701;IDE0057;IDE0090;IDE0079</NoWarn>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(ProtobufNetSourceDir)src\ProtoBuf.snk</AssemblyOriginatorKeyFile>
+    
+    <!-- as upstream stamps them -->
+    <AssemblyVersion>3.0.0.0</AssemblyVersion> <!-- this is always 3.0.0.0 (expanded from 3.0), probably to avoid the need for binding redirects -->
+    <FileVersion>$(Version).0</FileVersion>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <Product>protobuf-net ($(TargetFramework))</Product>
+    <Copyright>See https://github.com/protobuf-net/protobuf-net</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="nicoco007.BeatSaberModdingTools.Tasks" Version="0.2.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Buffers" Private="false" />
+    <Reference Include="System.Memory" Private="false" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe" Private="false" />
+    <Reference Include="System.Collections.Immutable" Private="false" />
+  </ItemGroup>
+</Project>

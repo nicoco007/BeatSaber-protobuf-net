@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Common.props" />
+
+  <PropertyGroup>
+    <AssemblyName>protobuf-net</AssemblyName>
+    <ProtobufNetProject>protobuf-net</ProtobufNetProject>
+    <BeatSaberOutputType>Library</BeatSaberOutputType>
+    <ProtobufNetForwardTypes>$(MSBuildProjectDirectory)\MergedTypes.txt</ProtobufNetForwardTypes>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>protobuf-net</PackageId>
+    <Title>protobuf-net</Title>
+    <Description>Provides simple access to fast and efficient "Protocol Buffers" serialization from .NET applications</Description>
+    <GameVersion>1.45.3</GameVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RequiredFile Include="Libs/protobuf-net.dll" />
+    <RequiredFile Include="Libs/protobuf-net.Core.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\protobuf-net.Core\protobuf-net.Core.csproj" />
+    <ProjectReference Include="..\ProtobufNet.SourceGenerators\ProtobufNet.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="TypeForwards" />
+    <AdditionalFiles Include="$(ProtobufNetForwardTypes)" TypeForwards="true" />
+  </ItemGroup>
+
+  <Target Name="CopyCoreToArtifact" AfterTargets="CopyToArtifact" BeforeTargets="CopyToPlugins;SetGitHubActionsOutput">
+    <Copy SourceFiles="$(TargetDir)protobuf-net.Core.dll;$(TargetDir)protobuf-net.Core.xml" DestinationFolder="$(ArtifactDir)Libs" />
+  </Target>
+
+  <Import Project="../Common.targets" />
+</Project>

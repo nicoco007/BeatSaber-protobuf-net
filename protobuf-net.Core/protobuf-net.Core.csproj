@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Common.props" />
+
+  <PropertyGroup>
+    <AssemblyName>protobuf-net.Core</AssemblyName>
+    <ProtobufNetProject>protobuf-net.Core</ProtobufNetProject>
+    <!-- shipped inside protobuf-net's artifact and manifest rather than on its own -->
+    <BeatSaberOutputType>None</BeatSaberOutputType>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Title>protobuf-net.Core</Title>
+    <Description>The protobuf-net serialization engine; most projects should reference protobuf-net, which adds the runtime type model</Description>
+  </PropertyGroup>
+
+  <Import Project="../Common.targets" />
+</Project>
